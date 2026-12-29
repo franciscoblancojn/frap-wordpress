@@ -1,6 +1,6 @@
 # Changelog
 
-## [Sin publicar]
+## [1.5.0] - 2026-12-29
 
 ### Añadido
 - Recurso **Registros (logs)** (`logs`, solo ver, apagado en los tokens nuevos): `GET /logs` lista los `*.log` de `wc-logs` de WooCommerce y `wp-content/debug.log`; `GET /logs?file=wc-logs/<archivo>&lines=200&search=texto` devuelve las últimas líneas (hasta 1000, leyendo como máximo los últimos 512 KB). Lista blanca de archivos (sin subcarpetas ni enlaces) y llaves, tokens, contraseñas y cabeceras de autorización salen tapadas como `[oculto]`. Sirve para diagnosticar pasarelas de pago sin acceso al servidor. Los tokens existentes lo tienen apagado hasta que se marque en Tokens.
