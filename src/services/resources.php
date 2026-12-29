@@ -113,6 +113,8 @@ class FRAPWP_RESOURCES
             'comments' => ['label' => 'Comentarios', 'route' => '/wp/v2/comments', 'actions' => self::ACTIONS, 'read' => true],
             'users' => ['label' => 'Usuarios', 'route' => '/wp/v2/users', 'actions' => ['read'], 'read' => false, 'personal' => true],
             'plugins' => ['label' => 'Plugins (lista)', 'route' => '/wp/v2/plugins', 'actions' => ['read'], 'read' => true, 'list_only' => true],
+            // Registros del sitio (wc-logs y debug.log): solo ver, empieza apagado (pueden traer datos de clientes). Ver FRAPWP_LOGS.
+            'logs' => ['label' => 'Registros (logs)', 'route' => '', 'actions' => ['read'], 'read' => false, 'personal' => true, 'handler' => ['FRAPWP_LOGS', 'handle']],
             'products' => ['label' => 'Productos', 'route' => '/wc/v3/products', 'actions' => self::ACTIONS, 'read' => true, 'woo' => true, 'sub' => ['variations']],
             'product_categories' => ['label' => 'Categorías de productos', 'route' => '/wc/v3/products/categories', 'actions' => self::ACTIONS, 'read' => true, 'woo' => true],
             // Marcas de WooCommerce (núcleo desde 9.6, taxonomía product_brand): solo si la taxonomía existe.

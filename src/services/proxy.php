@@ -34,10 +34,13 @@ class FRAPWP_PROXY
         if (!$def) {
             return self::fail($request, $token, 404, 'frapwp_resource', 'Recurso desconocido: ' . $resource . '. Ver GET /' . FRAPWP_NAMESPACE . '/info.');
         }
+        if ('' !== $sub && !empty($def['handler'])) {
+            return self::fail($request, $token, 404, 'frapwp_resource', 'Ruta no soportada.');
+        }
         if ('' !== $sub && (!$id || empty($def['sub']) || !in_array($sub, $def['sub'], true))) {
             return self::fail($request, $token, 404, 'frapwp_resource', 'Ruta no soportada.');
         }
-        if (!empty($def['list_only']) && $id) {
+        if ((!empty($def['list_only']) || !empty($def['handler'])) && ($id || '' !== $sub)) {
             return self::fail($request, $token, 404, 'frapwp_resource', 'Este recurso solo se puede listar.');
         }
         $has_id = '' !== $sub ? (bool) $subid : (bool) $id;
@@ -47,6 +50,18 @@ class FRAPWP_PROXY
         }
         if (!FRAPWP_RESOURCES::allowed($token, $resource, $action)) {
             return self::fail($request, $token, 403, 'frapwp_forbidden', 'El token no tiene permiso para ' . FRAPWP_RESOURCES::ACTION_LABELS[$action] . ' en ' . $def['label'] . '. Se cambia en WordPress → FRAP → Tokens.');
+        }
+
+        // Recurso con lector propio (registros): no pasa por la API REST de WordPress
+        if (!empty($def['handler']) && is_callable($def['handler'])) {
+            $data = call_user_func($def['handler'], $request);
+            (new FRAPWP_USE_DATA_TOKENS())->touch($token['id']);
+            if (is_wp_error($data)) {
+                $st = (int) ($data->get_error_data()['status'] ?? 500);
+                return self::fail($request, $token, $st, $data->get_error_code(), $data->get_error_message());
+            }
+            self::log($request, $token, 200);
+            return self::nocache(new WP_REST_Response($data, 200));
         }
 
         // Editar: solo los grupos de campos que permite el token (cuerpo y query: WordPress los mezcla)

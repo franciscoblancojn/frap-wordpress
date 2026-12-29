@@ -84,7 +84,7 @@ class FRAPWP_KIT
             $acts = $summary[$key]['allowed'];
             if (in_array('read', $acts, true)) {
                 $requests[] = ['nombre' => 'Listar ' . $r['label'], 'metodo' => 'GET', 'ruta' => '/' . $key, 'parametros' => ['search' => '…', 'per_page' => 20, 'page' => 1, '_fields' => 'id,name,title'], 'cli' => 'node wp.js get ' . $key . ' per_page=20 _fields=id,name,title'];
-                if (empty($r['list_only'])) {
+                if (empty($r['list_only']) && empty($r['handler'])) {
                     $requests[] = ['nombre' => 'Ver uno (' . $r['label'] . ')', 'metodo' => 'GET', 'ruta' => '/' . $key . '/{id}', 'cli' => 'node wp.js get ' . $key . '/123'];
                 }
             }
